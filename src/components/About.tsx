@@ -12,30 +12,30 @@ export const About: React.FC = () => {
   const pillars = [
     {
       icon: Bot,
-      title: 'Desenvolvimento Potencializado por IA',
+      title: 'Agentes de IA, MCP & Extensões',
       description:
-        'Criação acelerada de software utilizando inteligência artificial generativa, agentes e prompts estruturados para modelar regras, interfaces e bancos de dados.',
+        'Criação de assistentes multimodais (Gemini/Ollama), extensões Chrome Manifest V3 para automação no Jira, servidores MCP e skills universais para times técnicos.',
       color: 'from-purple-500/20 to-pink-500/10 border-purple-500/30 text-purple-400',
     },
     {
       icon: Zap,
-      title: 'Automações & Web Crawlers',
+      title: 'Automações, CLI & QA E2E',
       description:
-        'Desenvolvimento de robôs e scripts para monitoramento de tarifas aéreas, ingressos em tempo real e rotinas que poupam tempo e aumentam a produtividade.',
+        'Ferramentas CLI/SSH com sanitização LGPD, suítes de testes automatizados com Selenium/Pytest, regressão visual pixel a pixel (OpenCV) e monitores em tempo real.',
       color: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30 text-emerald-400',
     },
     {
       icon: Layers,
-      title: 'Sistemas Web, Desktop & Chatbots',
+      title: 'Sistemas Web, Mobile & Desktop',
       description:
-        'Construção de aplicações completas como plataformas comerciais (AutoBot), softwares corporativos com Tauri e painéis com React e Tailwind CSS.',
+        'Plataformas completas com NestJS, Next.js 16, React 19, Prisma e ReactFlow (AutoBot, Mega Puf, PDV), além de apps mobile (React Native/Expo) e desktop (Tauri).',
       color: 'from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-blue-400',
     },
     {
       icon: Workflow,
-      title: 'Visão Computacional & IA Aplicada',
+      title: 'Visão Computacional & Fundamentos',
       description:
-        'Implementação assistida por IA de modelos de detecção veicular (YOLOv8) e OCR de placas (EasyOCR) integrados a APIs de consulta.',
+        'Modelos de detecção veicular (YOLOv8) e OCR de placas (EasyOCR) via FastAPI, combinados à base de Engenharia no IFSC (C/Raylib, Python e Java).',
       color: 'from-orange-500/20 to-amber-500/10 border-orange-500/30 text-orange-400',
     },
   ];

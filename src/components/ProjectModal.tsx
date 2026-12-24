@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import type { Project } from '../data/portfolioData';
 import { GithubIcon } from './Icons';
-import { X, ExternalLink, Check, Layers, Sparkles } from 'lucide-react';
+import { X, ExternalLink, Check, Layers, Sparkles, Lock } from 'lucide-react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -114,7 +114,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-800">
-          {project.githubUrl && (
+          {project.githubUrl ? (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -124,7 +124,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <GithubIcon className="w-4 h-4" />
               <span>Ver Código no GitHub</span>
             </a>
-          )}
+          ) : project.isPrivateRepo ? (
+            <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181c2e] border border-gray-700/80 text-gray-300 text-xs font-mono">
+              <Lock className="w-3.5 h-3.5 text-purple-400" />
+              <span>Repositório Privado</span>
+            </span>
+          ) : null}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

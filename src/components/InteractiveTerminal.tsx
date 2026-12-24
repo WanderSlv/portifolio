@@ -89,9 +89,9 @@ export const InteractiveTerminal: React.FC = () => {
           text: (
             <div className="space-y-2 text-xs">
               <p className="text-purple-400 font-semibold">Tecnologias & Ferramentas Utilizadas com IA:</p>
-              <p><span className="text-pink-400 font-bold">🤖 IA & Agentes:</span> Engenharia de Prompt, LLMs (Gemini/Ollama), Chrome Extensions (Manifest V3), Model Context Protocol (MCP), Skills Canônicas, Chatbots, YOLOv8, OpenCV, Web Scraping</p>
-              <p><span className="text-blue-400 font-bold">⚛️ Front-End:</span> React, TypeScript, Tailwind CSS, Tauri (Desktop)</p>
-              <p><span className="text-green-400 font-bold">🗄️ Back-End & DB:</span> Node.js, Express, Python, FastAPI, CLI, SSH Automations, Supabase, PostgreSQL, Docker</p>
+              <p><span className="text-pink-400 font-bold">🤖 IA, Agentes & QA:</span> Gemini, Ollama, Chrome Extensions (MV3), MCP (Jira/Chatbot), Skills Universais, Selenium, Pytest, OpenCV, YOLOv8, Chatbots (WhatsApp Baileys / Telegram)</p>
+              <p><span className="text-blue-400 font-bold">⚛️ Front, Mobile & Desktop:</span> React 19, Next.js 16, ReactFlow, TypeScript, Tailwind CSS v4, React Native (Expo), Tauri</p>
+              <p><span className="text-green-400 font-bold">🗄️ Back-End, CLI & DB:</span> NestJS 11, Node.js, Express, Python, FastAPI, C/Raylib, Java, Prisma ORM, PostgreSQL, SQLite, Supabase, Docker, Jest & Vitest</p>
             </div>
           ),
         });

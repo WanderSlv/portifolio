@@ -1,6 +1,8 @@
 # 🚀 Portfólio — Wander Silva | Criação de Soluções & Automações com IA
 
-Portfólio moderno, responsivo e interativo desenvolvido com **React 18**, **TypeScript**, **Tailwind CSS v4**, **Vite** e **Lucide Icons**.
+🌐 **Acesse online:** [wanderslv.github.io/portifolio](https://wanderslv.github.io/portifolio/)
+
+Portfólio moderno, responsivo e interativo desenvolvido com **React 19**, **TypeScript**, **Tailwind CSS v4**, **Vite** e **Lucide Icons**.
 
 Apresenta projetos, automações e sistemas funcionais desenvolvidos por [Wander Silva](https://www.linkedin.com/in/wander-silva-andrade/) através do direcionamento e potencialização com **Inteligência Artificial**.
 
@@ -12,9 +14,9 @@ Apresenta projetos, automações e sistemas funcionais desenvolvidos por [Wander
 - 🎯 **Sobre Mim & Filosofia**: Como a IA é utilizada como catalisador para resolver problemas reais e criar aplicações funcionais.
 - 🛠️ **Ferramentas & Stacks Utilizadas com IA**: Categorias navegáveis (IA/Agentes, Back-End/DB, Front-End/Desktop, DevOps/Ambiente).
 - 📂 **Galeria de Projetos Criados com IA**:
-  - Filtros rápidos por categoria (*Sistemas & Web*, *Automações & Bots*, *Visão Computacional & IA*, *Desktop*)
+  - Filtros rápidos por categoria (*Automações & Bots*, *Sistemas & Web*, *QA & Visão Computacional*, *Mobile & Desktop*, *Jogos & CLI*)
   - Barra de busca instantânea por tecnologia, nome ou ferramenta
-  - Modal com detalhamento técnico completo de funcionalidades, arquitetura e links.
+  - Modal com detalhamento técnico completo de funcionalidades, arquitetura, selo de repositório privado e links.
 - 🎓 **Trajetória & Formação (Timeline)**: Linha do tempo acadêmica (IFSC) e evolução prática com IA.
 - 💻 **Terminal CLI Interativo no Navegador**:
   - Comandos como `help`, `about`, `skills`, `projects`, `contact`, `clear` e o comando especial `sudo hire` com chuva de confetes 🎉!
@@ -25,7 +27,7 @@ Apresenta projetos, automações e sistemas funcionais desenvolvidos por [Wander
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Frontend**: [React 18](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+- **Frontend**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
 - **Estilização**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Build Tool**: [Vite](https://vite.dev/)
 - **Ícones & Efeitos**: [Lucide React](https://lucide.dev/), [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)

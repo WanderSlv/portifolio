@@ -88,11 +88,13 @@ export const TechStack: React.FC = () => {
           </h4>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {[
-              'Engenharia de Prompt', 'LLMs & Agentes IA', 'Google Gemini', 'Ollama (Local LLMs)',
-              'Chrome Extensions (Manifest V3)', 'Model Context Protocol (MCP)', 'TypeScript', 'React 18',
-              'Node.js', 'Express.js', 'Python', 'FastAPI', 'YOLOv8', 'OpenCV',
-              'EasyOCR', 'Tauri Desktop', 'Supabase', 'PostgreSQL', 'Prisma ORM',
-              'Docker', 'Web Scraping', 'Git & GitHub', 'Tailwind CSS', 'Jest', 'Vercel'
+              'Engenharia de Prompt', 'Agentes IA & Skills', 'Google Gemini', 'Ollama (Local LLMs)',
+              'Model Context Protocol (MCP)', 'Chrome Extensions (MV3)', 'TypeScript', 'NestJS 11',
+              'React 19', 'Next.js 16', 'ReactFlow', 'React Native & Expo', 'Tauri Desktop',
+              'Node.js & Express', 'Python', 'FastAPI', 'Selenium', 'Pytest', 'OpenCV',
+              'YOLOv8 & EasyOCR', 'Prisma ORM', 'PostgreSQL', 'SQLite', 'Supabase',
+              'WhatsApp (Baileys)', 'Telegram Bot & GramJS', 'Docker', 'Tailwind CSS v4',
+              'Jest & Vitest', 'Linguagem C & Raylib', 'Java', 'Git & GitHub Actions', 'Vercel'
             ].map((tech, i) => (
               <span
                 key={i}

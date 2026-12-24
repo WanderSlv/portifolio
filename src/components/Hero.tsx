@@ -9,9 +9,9 @@ import {
 
 const TYPING_PHRASES = [
   'Criador de Soluções com IA',
-  'Automações Inteligentes & Bots',
-  'Desenvolvimento Assistido por IA',
-  'Sistemas Web & Protótipos Ágeis',
+  'Automações Inteligentes & Agentes MCP',
+  'QA E2E & Regressão Visual',
+  'Sistemas Web, Mobile & Desktop',
   'Transformando Ideias em Código',
 ];
 
@@ -145,7 +145,7 @@ export const Hero: React.FC = () => {
         {/* Quick Tech Badges */}
         <div className="pt-6 border-t border-gray-800/60 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-gray-400">
           <span className="text-gray-400 font-semibold">Ecossistema & Ferramentas:</span>
-          {['Engenharia de Prompt', 'LLMs & Agentes IA', 'React', 'TypeScript', 'Node.js', 'Python', 'FastAPI', 'YOLOv8', 'Supabase', 'Tauri'].map((tech) => (
+          {['Agentes IA & MCP', 'NestJS', 'React 19', 'Next.js 16', 'TypeScript', 'Python', 'Selenium & OpenCV', 'Prisma', 'React Native', 'Docker'].map((tech) => (
             <span
               key={tech}
               className="px-3 py-1 rounded-md bg-[#131622] border border-gray-800 text-gray-300 hover:border-purple-500/40 hover:text-purple-300 transition-colors"

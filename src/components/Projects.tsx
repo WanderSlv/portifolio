@@ -8,10 +8,18 @@ import {
   Sparkles,
   Search,
   ArrowUpRight,
-  Info
+  Info,
+  Lock
 } from 'lucide-react';
 
-const CATEGORIES = ['Todos', 'Sistemas & Web', 'Automações & Bots', 'Visão Computacional & IA', 'Desktop'] as const;
+const CATEGORIES = [
+  'Todos',
+  'Automações & Bots',
+  'Sistemas & Web',
+  'QA & Visão Computacional',
+  'Mobile & Desktop',
+  'Jogos & CLI',
+] as const;
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
@@ -147,7 +155,7 @@ export const Projects: React.FC = () => {
                   </button>
 
                   <div className="flex items-center gap-2">
-                    {project.githubUrl && (
+                    {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -157,16 +165,25 @@ export const Projects: React.FC = () => {
                       >
                         <GithubIcon className="w-4 h-4" />
                       </a>
-                    )}
+                    ) : project.isPrivateRepo ? (
+                      <span
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#181c2e] border border-gray-800 text-[11px] font-mono text-gray-400"
+                        title="Repositório privado no GitHub"
+                      >
+                        <Lock className="w-3 h-3 text-purple-400/80" />
+                        <span>Privado</span>
+                      </span>
+                    ) : null}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-[#181c2e] hover:bg-indigo-600 text-gray-300 hover:text-white transition-colors"
-                        title="Ver Projeto Online"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/40 text-[11px] font-mono text-indigo-300 hover:text-white transition-colors"
+                        title="Acessar Projeto Online"
                       >
-                        <ArrowUpRight className="w-4 h-4" />
+                        <span>Online</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
