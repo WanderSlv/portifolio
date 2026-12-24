@@ -17,6 +17,9 @@ import {
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
+const WEB3FORMS_ACCESS_KEY = 'cf95c789-841b-402a-8e70-280ce851c904';
+const SUBMIT_TIMEOUT_MS = 12000;
+
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>('idle');
@@ -64,28 +67,31 @@ export const Contact: React.FC = () => {
     setStatus('submitting');
     setErrorMessage('');
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
           name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim(),
-          _subject: `Contato de ${formData.name.trim()} via Portfólio`,
-          _replyto: formData.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honeypot,
+          subject: `Contato de ${formData.name.trim()} via Portfólio`,
+          from_name: 'Portfólio Wander Silva',
+          botcheck: '',
         }),
       });
 
       const data = await response.json().catch(() => null);
 
-      if (!response.ok || (data && data.success === 'false')) {
+      if (!response.ok || !data?.success) {
         throw new Error(data?.message || 'Não foi possível concluir o envio agora.');
       }
 
@@ -93,11 +99,19 @@ export const Contact: React.FC = () => {
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
       setStatus('error');
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'Erro de conexão ao enviar. Use o botão abaixo para enviar pelo seu e-mail.'
-      );
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setErrorMessage(
+          'O servidor demorou para responder. Tente novamente ou use o link abaixo.'
+        );
+      } else {
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'Erro de conexão ao enviar. Use o botão abaixo para enviar pelo seu e-mail.'
+        );
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
