@@ -9,11 +9,19 @@ import {
   Sparkles,
   MapPin,
   Clock,
-  MessageSquare
+  MessageSquare,
+  Loader2,
+  CheckCircle2,
+  AlertCircle
 } from 'lucide-react';
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -26,13 +34,71 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Contato de ${formData.name} via Portfólio`);
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(`Contato de ${formData.name || 'Visitante'} via Portfólio`);
     const body = encodeURIComponent(
       `Olá Wander,\n\nMeu nome é ${formData.name} (${formData.email}).\n\nMensagem:\n${formData.message}`
     );
-    window.open(`mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`, '_blank');
+    return `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleFieldChange = (field: keyof typeof formData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (status === 'success' || status === 'error') {
+      setStatus('idle');
+      setErrorMessage('');
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === 'submitting') return;
+
+    // Honeypot anti-spam silencioso
+    if (honeypot.trim() !== '') {
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          _subject: `Contato de ${formData.name.trim()} via Portfólio`,
+          _replyto: formData.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honeypot,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(data?.message || 'Não foi possível concluir o envio agora.');
+      }
+
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Erro de conexão ao enviar. Use o botão abaixo para enviar pelo seu e-mail.'
+      );
+    }
   };
 
   return (
@@ -156,6 +222,18 @@ export const Contact: React.FC = () => {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Campo oculto anti-spam (honeypot) */}
+              <input
+                type="text"
+                name="_honey"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div>
                 <label className="block text-xs font-mono text-gray-400 mb-1">
                   Seu Nome
@@ -163,10 +241,11 @@ export const Contact: React.FC = () => {
                 <input
                   type="text"
                   required
+                  disabled={status === 'submitting'}
                   placeholder="Ex: Carlos Oliveira"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors"
+                  onChange={(e) => handleFieldChange('name', e.target.value)}
+                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors disabled:opacity-60"
                 />
               </div>
 
@@ -177,10 +256,11 @@ export const Contact: React.FC = () => {
                 <input
                   type="email"
                   required
+                  disabled={status === 'submitting'}
                   placeholder="Ex: carlos@empresa.com"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors"
+                  onChange={(e) => handleFieldChange('email', e.target.value)}
+                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors disabled:opacity-60"
                 />
               </div>
 
@@ -191,19 +271,55 @@ export const Contact: React.FC = () => {
                 <textarea
                   required
                   rows={4}
+                  disabled={status === 'submitting'}
                   placeholder="Descreva sua ideia, projeto ou proposta..."
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors resize-none"
+                  onChange={(e) => handleFieldChange('message', e.target.value)}
+                  className="w-full bg-[#181c2e] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors resize-none disabled:opacity-60"
                 />
               </div>
 
+              {status === 'success' && (
+                <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                  <span>
+                    Mensagem enviada com sucesso! Obrigado pelo contato — vou responder no seu e-mail em breve.
+                  </span>
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                    <span>{errorMessage}</span>
+                  </div>
+                  <a
+                    href={buildMailtoUrl()}
+                    className="inline-flex items-center gap-1.5 text-purple-300 hover:text-white underline font-mono"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Enviar pelo meu aplicativo de e-mail</span>
+                  </a>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-600/30 hover:scale-[1.01] transition-all cursor-pointer"
+                disabled={status === 'submitting'}
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-600/30 hover:scale-[1.01] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
-                <Send className="w-4 h-4" />
-                <span>Enviar Mensagem</span>
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Enviando mensagem...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Enviar Mensagem</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
